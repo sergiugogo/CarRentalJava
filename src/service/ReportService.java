@@ -54,24 +54,6 @@ public class ReportService {
                 .collect(Collectors.groupingBy(Car::getBrand));
     }
 
-    public Map.Entry<String, Long> getMostPopularCar() {
-        return StreamSupport.stream(reservationRepo.getAll().spliterator(), false)
-                .collect(Collectors.groupingBy(Reservation::getCarId, Collectors.counting()))
-                .entrySet()
-                .stream()
-                .max(Map.Entry.comparingByValue())
-                .orElse(null);
-    }
-
-
-    public Map<Integer, Double> getAveragePriceBySeats() {
-        return StreamSupport.stream(carRepo.getAll().spliterator(), false)
-                .collect(Collectors.groupingBy(
-                        Car::getNrOfSeats,
-                        Collectors.averagingDouble(Car::getPrice)
-                ));
-    }
-
     public List<Car> getEconomicalCarsSortedByPrice(double maxFuelConsumption) {
         return StreamSupport.stream(carRepo.getAll().spliterator(), false)
                 .filter(car -> car.getAvgFuelConsumption() <= maxFuelConsumption)

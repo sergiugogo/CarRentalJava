@@ -236,9 +236,7 @@ public class UserInterface {
         System.out.println("2. Customers who rented a car");
         System.out.println("3. Reservations by customer and date range");
         System.out.println("4. Cars by price range (grouped by brand)");
-        System.out.println("5. Most popular car");
-        System.out.println("6. Average price by number of seats");
-        System.out.println("7. Economical cars sorted by price");
+        System.out.println("5. Economical cars sorted by price");
         System.out.println("0. Back to main menu");
         System.out.print("Enter option: ");
 
@@ -258,12 +256,6 @@ public class UserInterface {
                 showCarsByPriceRangeGroupedByBrand();
                 break;
             case "5":
-                showMostPopularCar();
-                break;
-            case "6":
-                showAveragePriceBySeats();
-                break;
-            case "7":
                 showEconomicalCarsSortedByPrice();
                 break;
             case "0":
@@ -334,35 +326,6 @@ public class UserInterface {
 
         if (carsByBrand.isEmpty()) {
             System.out.println("  No cars found in this price range.");
-        }
-    }
-
-    private void showMostPopularCar() {
-        Map.Entry<String, Long> mostPopular = reportService.getMostPopularCar();
-
-        if (mostPopular != null) {
-            System.out.println("\nMost popular car:");
-            System.out.println("  Car ID: " + mostPopular.getKey());
-            System.out.println("  Rental count: " + mostPopular.getValue());
-
-            carService.getCarById(mostPopular.getKey()).ifPresent(car ->
-                    System.out.println("  Details: " + car.getBrand() + " " + car.getModel())
-            );
-        } else {
-            System.out.println("\nNo rental data available.");
-        }
-    }
-
-    private void showAveragePriceBySeats() {
-        Map<Integer, Double> avgPrices = reportService.getAveragePriceBySeats();
-        System.out.println("\nAverage price by number of seats:");
-
-        avgPrices.entrySet().stream()
-                .sorted(Map.Entry.comparingByKey())
-                .forEach(entry -> System.out.printf("  %d seats: $%.2f%n", entry.getKey(), entry.getValue()));
-
-        if (avgPrices.isEmpty()) {
-            System.out.println("  No data available.");
         }
     }
 
