@@ -62,7 +62,7 @@ public class Main {
             }
         }
 
-        CarServices carService = new CarServices(carRepository, carValidator);
+        CarServices carService = new CarServices(carRepository, reservationRepository, carValidator);
         ReservationService reservationService = new ReservationService(reservationRepository, reservationValidator);
         ReportService reportService = new ReportService(carRepository, reservationRepository);
 
