@@ -1,8 +1,3 @@
-# Assignment 6
+# Assignment 7
 
-For your chosen problem implement the requirements below:
--	Make sure that the _delete_ operation maintains data consistency and that all related entities are deleted automatically, when needed. See examples for each problem below:
-    * when a patient is deleted, his/her appointments are also deleted
-    * when a client is deleted, his/her sessions are also deleted
-    * when a car is deleted, its  rentals will also be deleted
--	Design a JavaFX GUI which allows CRUD operations for just one entity. Build this UI programmatically in Java (no declarative UI definition - no FXML). The classes in layers except the UI should not be modified.
+Design and implement a JavaFX GUI for the application you have been working on. The classes in layers except the UI should not be modified. The GUI should allow all operations that your console UI provided (your application should offer functionalities for all requirements in your previous assignments). Use declarative XML files (FXMLs) and SceneBuilder for the construction of these files and implement the required controller classes.
