@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui_fxml.UpdateReservationController">
+    <padding>
+        <Insets top="15" bottom="15" left="15" right="15"/>
+    </padding>
+
+    <Label text="Reservation ID:"/>
+    <TextField fx:id="idTextField" editable="false" style="-fx-background-color: lightgray;"/>
+
+    <Label text="Start Date (YYYYMMDD):"/>
+    <TextField fx:id="startDateTextField"/>
+
+    <Label text="End Date (YYYYMMDD):"/>
+    <TextField fx:id="endDateTextField"/>
+
+    <Label text="Car ID:"/>
+    <TextField fx:id="carIdTextField"/>
+
+    <Label text="Customer Name:"/>
+    <TextField fx:id="customerNameTextField"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="saveButton" text="Save" onAction="#saveButtonHandler"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#cancelButtonHandler"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml">
+
+    <Tab text="Cars" closable="false">
+        <VBox spacing="10">
+            <ListView fx:id="carsListView" prefHeight="200"/>
+
+            <HBox spacing="10">
+                <Button text="Add" onAction="#addCarHandler"/>
+                <Button text="Update" onAction="#updateCarHandler"/>
+                <Button text="Delete" onAction="#deleteCarHandler"/>
+            </HBox>
+
+            <HBox spacing="5">
+                <Label text="Filter by max price:"/>
+                <TextField fx:id="carFilterPriceTextField" prefWidth="80"/>
+                <Button text="Filter" onAction="#filterCarsByPriceHandler"/>
+                <Label text="Filter by min seats:"/>
+                <TextField fx:id="carFilterSeatsTextField" prefWidth="80"/>
+                <Button text="Filter" onAction="#filterCarsBySeatsHandler"/>
+                <Button text="Clear Filter" onAction="#clearCarFilterHandler"/>
+            </HBox>
+        </VBox>
+    </Tab>
+
+    <Tab text="Reservations" closable="false">
+        <VBox spacing="10">
+            <ListView fx:id="reservationsListView" prefHeight="200"/>
+
+            <HBox spacing="10">
+                <Button text="Add" onAction="#addReservationHandler"/>
+                <Button text="Update" onAction="#updateReservationHandler"/>
+                <Button text="Delete" onAction="#deleteReservationHandler"/>
+            </HBox>
+
+            <HBox spacing="5">
+                <Label text="Filter by start date:"/>
+                <TextField fx:id="reservationFilterDateTextField" prefWidth="100"/>
+                <Button text="Filter" onAction="#filterReservationsByDateHandler"/>
+                <Label text="Filter by customer:"/>
+                <TextField fx:id="reservationFilterCustomerTextField" prefWidth="100"/>
+                <Button text="Filter" onAction="#filterReservationsByCustomerHandler"/>
+                <Button text="Clear Filter" onAction="#clearReservationFilterHandler"/>
+            </HBox>
+        </VBox>
+    </Tab>
+
+    <Tab text="Reports" closable="false">
+        <VBox spacing="10">
+            <Label text="--- Reports ---"/>
+
+            <HBox spacing="5">
+                <Label text="Cars rented by customer:"/>
+                <TextField fx:id="reportCustomerNameTextField" prefWidth="150"/>
+                <Button text="Show" onAction="#showCarsRentedByCustomerHandler"/>
+            </HBox>
+
+            <HBox spacing="5">
+                <Label text="Customers who rented car ID:"/>
+                <TextField fx:id="reportCarIdTextField" prefWidth="100"/>
+                <Button text="Show" onAction="#showCustomersWhoRentedCarHandler"/>
+            </HBox>
+
+            <HBox spacing="5">
+                <Label text="Reservations by customer:"/>
+                <TextField fx:id="reportCustomerName2TextField" prefWidth="100"/>
+                <Label text="Start:"/>
+                <TextField fx:id="reportStartDateTextField" prefWidth="80"/>
+                <Label text="End:"/>
+                <TextField fx:id="reportEndDateTextField" prefWidth="80"/>
+                <Button text="Show" onAction="#showReservationsByCustomerAndDateHandler"/>
+            </HBox>
+
+            <HBox spacing="5">
+                <Label text="Cars by price range - Min:"/>
+                <TextField fx:id="reportMinPriceTextField" prefWidth="80"/>
+                <Label text="Max:"/>
+                <TextField fx:id="reportMaxPriceTextField" prefWidth="80"/>
+                <Button text="Show" onAction="#showCarsByPriceRangeHandler"/>
+            </HBox>
+
+            <HBox spacing="5">
+                <Label text="Economical cars (max fuel):"/>
+                <TextField fx:id="reportMaxFuelTextField" prefWidth="80"/>
+                <Button text="Show" onAction="#showEconomicalCarsHandler"/>
+            </HBox>
+
+            <Label text="Results:"/>
+            <TextArea fx:id="reportResultsTextArea" prefHeight="150"/>
+        </VBox>
+    </Tab>
+
+</TabPane>

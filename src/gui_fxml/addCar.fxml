@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="350.0" prefWidth="400.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="gui_fxml.AddCarController">
+    <GridPane hgap="10.0" vgap="10.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120.0" prefWidth="120.0"/>
+            <ColumnConstraints minWidth="200.0" prefWidth="250.0"/>
+        </columnConstraints>
+
+        <Label text="ID:" GridPane.rowIndex="0"/>
+        <TextField fx:id="idTextField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Brand:" GridPane.rowIndex="1"/>
+        <TextField fx:id="brandTextField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Model:" GridPane.rowIndex="2"/>
+        <TextField fx:id="modelTextField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Color:" GridPane.rowIndex="3"/>
+        <TextField fx:id="colorTextField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Cubic Capacity:" GridPane.rowIndex="4"/>
+        <TextField fx:id="cubicCapacityTextField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Nr of Seats:" GridPane.rowIndex="5"/>
+        <TextField fx:id="nrOfSeatsTextField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Avg Fuel Consumption:" GridPane.rowIndex="6"/>
+        <TextField fx:id="avgFuelConsumptionTextField" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <Label text="Price:" GridPane.rowIndex="7"/>
+        <TextField fx:id="priceTextField" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+        <Button fx:id="saveButton" text="Save" onAction="#saveButtonHandler" GridPane.rowIndex="8" GridPane.halignment="CENTER"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#cancelButtonHandler" GridPane.columnIndex="1" GridPane.rowIndex="8" GridPane.halignment="CENTER"/>
+    </GridPane>
+</AnchorPane>

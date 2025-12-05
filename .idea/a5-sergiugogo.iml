@@ -20,6 +20,8 @@
           <root url="jar://$MODULE_DIR$/lib/javafx-controls-21.0.1-win.jar!/" />
           <root url="jar://$MODULE_DIR$/lib/javafx-graphics-21.0.1.jar!/" />
           <root url="jar://$MODULE_DIR$/lib/javafx-graphics-21.0.1-win.jar!/" />
+          <root url="jar://$MODULE_DIR$/lib/javafx-fxml-21.0.1.jar!/" />
+          <root url="jar://$MODULE_DIR$/lib/javafx-fxml-21.0.1-win.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />
@@ -41,5 +43,6 @@
         <SOURCES />
       </library>
     </orderEntry>
+    <orderEntry type="library" name="lib" level="project" />
   </component>
 </module>

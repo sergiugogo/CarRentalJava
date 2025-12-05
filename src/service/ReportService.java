@@ -19,8 +19,9 @@ public class ReportService {
     }
 
     public List<Car> getCarsRentedByCustomer(String customerName) {
+        String searchName = customerName.trim();
         List<String> carIds = StreamSupport.stream(reservationRepo.getAll().spliterator(), false)
-                .filter(reservation -> reservation.getCustomerName().equalsIgnoreCase(customerName))
+                .filter(reservation -> reservation.getCustomerName().trim().equalsIgnoreCase(searchName))
                 .map(Reservation::getCarId)
                 .distinct()
                 .collect(Collectors.toList());
