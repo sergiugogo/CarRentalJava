@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import service.CarServices;
 import service.ReservationService;
 import service.ReportService;
+import repo.RepositoryException;
 
 import java.io.IOException;
 import java.util.List;
@@ -330,5 +331,81 @@ public class Controller {
             result.append("  No cars found.\n");
         }
         reportResultsTextArea.setText(result.toString());
+    }
+
+    // Undo/Redo handlers for Cars
+    @FXML
+    void undoCarHandler(ActionEvent event) {
+        try {
+            if (carService.canUndo()) {
+                carService.undo();
+                populateCarsList();
+                populateReservationsList();
+                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Car operation undone!");
+                alert.showAndWait();
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING, "Nothing to undo for cars.");
+                alert.showAndWait();
+            }
+        } catch (RepositoryException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Error during undo: " + e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
+    @FXML
+    void redoCarHandler(ActionEvent event) {
+        try {
+            if (carService.canRedo()) {
+                carService.redo();
+                populateCarsList();
+                populateReservationsList();
+                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Car operation redone!");
+                alert.showAndWait();
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING, "Nothing to redo for cars.");
+                alert.showAndWait();
+            }
+        } catch (RepositoryException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Error during redo: " + e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
+    // Undo/Redo handlers for Reservations
+    @FXML
+    void undoReservationHandler(ActionEvent event) {
+        try {
+            if (reservationService.canUndo()) {
+                reservationService.undo();
+                populateReservationsList();
+                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Reservation operation undone!");
+                alert.showAndWait();
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING, "Nothing to undo for reservations.");
+                alert.showAndWait();
+            }
+        } catch (RepositoryException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Error during undo: " + e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
+    @FXML
+    void redoReservationHandler(ActionEvent event) {
+        try {
+            if (reservationService.canRedo()) {
+                reservationService.redo();
+                populateReservationsList();
+                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Reservation operation redone!");
+                alert.showAndWait();
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING, "Nothing to redo for reservations.");
+                alert.showAndWait();
+            }
+        } catch (RepositoryException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Error during redo: " + e.getMessage());
+            alert.showAndWait();
+        }
     }
 }

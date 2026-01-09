@@ -227,6 +227,10 @@ public class UserInterface {
         System.out.println("9. View all reservations");
         System.out.println("10. Filter reservations");
         System.out.println("11. View Reports");
+        System.out.println("12. Undo car operation");
+        System.out.println("13. Redo car operation");
+        System.out.println("14. Undo reservation operation");
+        System.out.println("15. Redo reservation operation");
         System.out.println("0. Close the menu");
     }
 
@@ -344,6 +348,58 @@ public class UserInterface {
         }
     }
 
+    private void undoCarOperation() {
+        try {
+            if (carService.canUndo()) {
+                carService.undo();
+                System.out.println("Car operation undone successfully!");
+            } else {
+                System.out.println("Nothing to undo for cars.");
+            }
+        } catch (RepositoryException e) {
+            System.err.println("Error during undo: " + e.getCustom_message());
+        }
+    }
+
+    private void redoCarOperation() {
+        try {
+            if (carService.canRedo()) {
+                carService.redo();
+                System.out.println("Car operation redone successfully!");
+            } else {
+                System.out.println("Nothing to redo for cars.");
+            }
+        } catch (RepositoryException e) {
+            System.err.println("Error during redo: " + e.getCustom_message());
+        }
+    }
+
+    private void undoReservationOperation() {
+        try {
+            if (reservationService.canUndo()) {
+                reservationService.undo();
+                System.out.println("Reservation operation undone successfully!");
+            } else {
+                System.out.println("Nothing to undo for reservations.");
+            }
+        } catch (RepositoryException e) {
+            System.err.println("Error during undo: " + e.getCustom_message());
+        }
+    }
+
+    private void redoReservationOperation() {
+        try {
+            if (reservationService.canRedo()) {
+                reservationService.redo();
+                System.out.println("Reservation operation redone successfully!");
+            } else {
+                System.out.println("Nothing to redo for reservations.");
+            }
+        } catch (RepositoryException e) {
+            System.err.println("Error during redo: " + e.getCustom_message());
+        }
+    }
+
     public void run() {
         boolean running = true;
 
@@ -382,6 +438,18 @@ public class UserInterface {
                     break;
                 case "11":
                     this.showReports();
+                    break;
+                case "12":
+                    this.undoCarOperation();
+                    break;
+                case "13":
+                    this.redoCarOperation();
+                    break;
+                case "14":
+                    this.undoReservationOperation();
+                    break;
+                case "15":
+                    this.redoReservationOperation();
                     break;
                 case "0":
                     running = false;

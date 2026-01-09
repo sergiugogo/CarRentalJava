@@ -48,6 +48,9 @@ public class CarServices {
         Car car = new Car(id, brand, model, color, cubicCapacity, nrOfSeats, avgFuelConsumption, price);
         this.validator.validate(car);
         this.repo.add(id, car);
+        
+        undoStack.push(new ActionAdd<>(repo, car));
+        redoStack.clear();
     }
 
     public Iterable<Car> getCars() {
@@ -67,7 +70,16 @@ public class CarServices {
     public void updateCar(String id, String brand, String model, String color, int cubicCapacity, int nrOfSeats, double avgFuelConsumption, double price) throws ValidationException, RepositoryException {
         Car car = new Car(id, brand, model, color, cubicCapacity, nrOfSeats, avgFuelConsumption, price);
         this.validator.validate(car);
-        this.repo.modify(id, car);
+        
+        Optional<Car> oldCarOpt = repo.findById(id);
+        if (oldCarOpt.isPresent()) {
+            Car oldCar = oldCarOpt.get();
+            this.repo.modify(id, car);
+            undoStack.push(new ActionUpdate<>(repo, car, oldCar));
+            redoStack.clear();
+        } else {
+            this.repo.modify(id, car);
+        }
     }
 
     public Optional<Car> deleteCar(String id) {
@@ -115,6 +127,14 @@ public class CarServices {
             action.executeRedo();
             undoStack.push(action);
         }
+    }
+    
+    public boolean canUndo() {
+        return !undoStack.isEmpty();
+    }
+    
+    public boolean canRedo() {
+        return !redoStack.isEmpty();
     }
 
     public void setFilter(AbstractFilter<Car> filter) {
